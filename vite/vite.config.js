@@ -8,12 +8,11 @@ import themeResolver from "mage-obsidian/core/themeResolverSync.ts";
 import configResolver from "mage-obsidian/core/configResolver.ts";
 import {OUTPUT_CSS_DIR, PRECOMPILED_FOLDER} from 'mage-obsidian/config/default.ts';
 import moduleResolver from "mage-obsidian/core/moduleResolver.ts"
-import {getResolverPlugins, ensurePrecompiled, getFsAllowList} from 'mage-obsidian/vite/sharedPlugins.ts';
+import {getResolverPlugins, ensurePrecompiled, getFsAllowList, getFsDenyList} from 'mage-obsidian/vite/sharedPlugins.ts';
 import themeSourceWatcher from "mage-obsidian/vite/themeSourceWatcher.ts";
 import magentoHrmRewrite from "mage-obsidian/vite/magentoHrmRewrite.ts";
 import resolveVueAlias from "mage-obsidian/vite/vueAlias.ts";
 import subresourceIntegrity from "mage-obsidian/vite/subresourceIntegrity.ts";
-import path from "path";
 import dotenv from 'dotenv';
 import tailwindcss from '@tailwindcss/vite'
 
@@ -25,7 +24,6 @@ let currentTheme = configResolver.getThemeDefinition(CURRENT_THEME);
 
 const outputDir = configResolver.getOutputDirFromTheme(currentTheme.src);
 
-const rootDir = path.resolve(__dirname, '..');
 const MODE = process.env.NODE_ENV;
 const { resolveLibPath, resolveNodePath } = configResolver;
 
@@ -85,12 +83,6 @@ export default defineConfig(async () => {
             themeSourceWatcher(CURRENT_THEME),
             vue(),
             magentoHrmRewrite(),
-            {
-                name: "@tailwindcss/vite:generate", apply: "build", enforce: "pre", async transform(n, a) {
-                    // console.log('transform', n, a);
-                    // console.log('tt')
-                }
-            },
             tailwindcss(),
             subresourceIntegrity(),
         ],
@@ -141,7 +133,8 @@ export default defineConfig(async () => {
             port: process.env.VITE_SERVER_PORT,
             allowedHosts: ALLOWED_HOSTS,
             fs: {
-                allow: getFsAllowList(rootDir),
+                allow: getFsAllowList(import.meta.dirname),
+                deny: getFsDenyList(),
             },
             hmr: {
                 ...(MAGENTO_HOST ? { host: MAGENTO_HOST } : {}),

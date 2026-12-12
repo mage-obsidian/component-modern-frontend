@@ -8,7 +8,7 @@ import themeResolver from "mage-obsidian/core/themeResolverSync.ts";
 import configResolver from "mage-obsidian/core/configResolver.ts";
 import {OUTPUT_CSS_DIR, PRECOMPILED_FOLDER} from 'mage-obsidian/config/default.ts';
 import moduleResolver from "mage-obsidian/core/moduleResolver.ts"
-import {getResolverPlugins, ensurePrecompiled, getFsAllowList, getFsDenyList} from 'mage-obsidian/vite/sharedPlugins.ts';
+import {getResolverPlugins, ensurePrecompiled, getFsAllowList, getFsDenyList, getThemeCacheDir} from 'mage-obsidian/vite/sharedPlugins.ts';
 import themeSourceWatcher from "mage-obsidian/vite/themeSourceWatcher.ts";
 import magentoHrmRewrite from "mage-obsidian/vite/magentoHrmRewrite.ts";
 import resolveVueAlias from "mage-obsidian/vite/vueAlias.ts";
@@ -72,6 +72,7 @@ export default defineConfig(async () => {
     return {
         root: './',
         base: './',
+        cacheDir: getThemeCacheDir(CURRENT_THEME),
         // `vite build` always runs with mode=production, so import.meta.env.DEV is
         // false even for a developer-mode storefront. Development-only guards read
         // this instead, off the same signal that picks Vue's dev build.

@@ -32,8 +32,8 @@ importers:
         specifier: ^16.6.1
         version: 16.6.1
       mage-obsidian:
-        specifier: ^4.6.0
-        version: 4.6.0
+        specifier: ^4.6.2
+        version: 4.6.2
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3))
@@ -832,8 +832,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  mage-obsidian@4.6.0:
-    resolution: {integrity: sha512-3lIL7qNgyjrEeseoZpza7iGnpZVzEr1zsarRktII97Ljy0yM1+/bMqSD/5RoBEB1pUDaP9wjqKEdIZC+NHpcAg==}
+  mage-obsidian@4.6.2:
+    resolution: {integrity: sha512-FcR032993DROjKJt9edXzmWKOzQO14utzSmPlIfkl/nZWdhjBylRB3+fY/EqWTL1/4ILfnW52EPQAKXEDLaBAw==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -1626,7 +1626,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  mage-obsidian@4.6.0:
+  mage-obsidian@4.6.2:
     dependencies:
       beasties: 0.5.7
       chalk: 5.6.2

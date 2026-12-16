@@ -72,7 +72,7 @@ export default defineConfig(async () => {
     return {
         root: './',
         base: './',
-        cacheDir: getThemeCacheDir(CURRENT_THEME),
+        cacheDir: getThemeCacheDir(CURRENT_THEME, import.meta.dirname),
         // `vite build` always runs with mode=production, so import.meta.env.DEV is
         // false even for a developer-mode storefront. Development-only guards read
         // this instead, off the same signal that picks Vue's dev build.
@@ -89,6 +89,7 @@ export default defineConfig(async () => {
         ],
         build: {
             cssCodeSplit: false,
+            license: true,
             // Emit .vite/manifest.json so the PHP side can resolve each island's
             // static dependency graph and modulepreload it, collapsing the serial
             // import chain (component → customer-data → section-store → store → pinia).
@@ -100,6 +101,9 @@ export default defineConfig(async () => {
                 output: {
                     format: 'es',
                     entryFileNames: '[name].js',
+                    comments: {
+                        legal: true,
+                    },
                     assetFileNames: (chunkInfo) => {
                         if (chunkInfo.name && chunkInfo.name.endsWith('.css')) {
                             return OUTPUT_CSS_DIR + '[name].css';

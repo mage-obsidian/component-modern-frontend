@@ -32,8 +32,8 @@ importers:
         specifier: ^16.6.1
         version: 16.6.1
       mage-obsidian:
-        specifier: ^4.4.2
-        version: 4.4.2
+        specifier: ^4.5.0
+        version: 4.5.0
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3))
@@ -597,10 +597,6 @@ packages:
   de-indent@1.0.2:
     resolution: {integrity: sha512-e/1zu3xH5MQryN2zdVaF0OrdNLUbvWxzMbi+iNA6Bky7l1RoP8a2fIbRocyHclXt/arDrrR6lL3TqFD9pMQTsg==}
 
-  deepmerge@4.3.1:
-    resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
-    engines: {node: '>=0.10.0'}
-
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
@@ -836,8 +832,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  mage-obsidian@4.4.2:
-    resolution: {integrity: sha512-AiPdVpjda2nBdoGf93ArE137QwJfTQO+cEt71icc8A51rVMcSY32zGTCUCFosdZjVlqoIwqyuWdw7B0abMNPvw==}
+  mage-obsidian@4.5.0:
+    resolution: {integrity: sha512-3M7DdzvqgzIEPGVryjsAQixMJY5HEIq+Q/ihJBWfEMOBQroC61jgE+h7v+i8k6L2togFWCAUpGV66tfwUpc8Dg==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -1441,8 +1437,6 @@ snapshots:
 
   de-indent@1.0.2: {}
 
-  deepmerge@4.3.1: {}
-
   detect-libc@2.1.2: {}
 
   dom-serializer@3.2.0:
@@ -1632,12 +1626,11 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  mage-obsidian@4.4.2:
+  mage-obsidian@4.5.0:
     dependencies:
       beasties: 0.5.7
       chalk: 5.6.2
       commander: 13.1.0
-      deepmerge: 4.3.1
       dotenv: 16.6.1
       es-module-lexer: 2.3.2
       readline-sync: 1.4.10
